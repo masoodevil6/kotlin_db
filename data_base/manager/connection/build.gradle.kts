@@ -17,6 +17,7 @@ dependencies {
     testImplementation(kotlin("test"))
 
     implementation("mysql:mysql-connector-java:8.0.33")
+    implementation("org.xerial:sqlite-jdbc:3.41.2.2")
 }
 
 tasks.test {

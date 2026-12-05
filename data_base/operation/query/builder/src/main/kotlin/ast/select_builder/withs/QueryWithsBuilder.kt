@@ -1,5 +1,7 @@
 package gog.my_project.data_base_query.builder.ast.select_builder.withs
 
+import gog.my_project.data_base_query.builder.ast.scopedApply
+
 import gog.my_project.data_base_query.api.interfaces.api.select_api.withs.IQueryWithsApi
 import gog.my_project.data_base_query.api.interfaces.api.select_api.withs_item.IQueryWithsItemApi
 import gog.my_project.data_base_query.api.interfaces.relations.Cte
@@ -34,7 +36,7 @@ class QueryWithsBuilder(
         val itemBuilder = QueryWithsItemBuilder(
             ast,
             parameterBindingScope,
-        ).apply(blockWith)
+        ).scopedApply(blockWith)
         val cte = itemBuilder.selectedCte
         this.ast.withs.add(ast)
         if (cte != null) {

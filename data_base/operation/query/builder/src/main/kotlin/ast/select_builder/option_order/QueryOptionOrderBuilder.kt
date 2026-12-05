@@ -1,5 +1,7 @@
 package gog.my_project.data_base_query.builder.ast.select_builder.option_order
 
+import gog.my_project.data_base_query.builder.ast.scopedApply
+
 import gog.my_project.data_base_query.api.interfaces.api.select_api.column_base.IQueryColumnsBaseApi
 import gog.my_project.data_base_query.api.interfaces.api.select_api.option_order.IQueryOptionOrderApi
 import gog.my_project.data_base_query.api.tools.enums.SqlOrderType
@@ -41,7 +43,7 @@ class QueryOptionOrderBuilder(
         val ast = QueryColumnsBaseAst();
         QueryColumnsBaseBuilder(
             ast
-        ).apply(blockColumn);
+        ).scopedApply(blockColumn);
         this.ast.orderByList.add(ast);
         return this;
     }

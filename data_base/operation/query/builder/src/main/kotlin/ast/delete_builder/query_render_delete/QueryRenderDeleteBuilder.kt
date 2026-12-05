@@ -1,5 +1,7 @@
 package gog.my_project.data_base_query.builder.ast.delete_builder.query_render_delete
 
+import gog.my_project.data_base_query.builder.ast.scopedApply
+
 import gog.my_project.data_base_query.api.interfaces.api.delete_api.query_render_delete.IQueryRenderDeleteApi
 import gog.my_project.data_base_query.api.interfaces.api.select_api.table.IQueryTableApi
 import gog.my_project.data_base_query.api.interfaces.api.select_api.where.IQueryWhereApi
@@ -28,7 +30,7 @@ class QueryRenderDeleteBuilder(
         val ast = QueryTableAst();
         QueryTableBuilder(
             ast
-        ).apply(blockTable);
+        ).scopedApply(blockTable);
         this.ast.table = ast;
         return this;
     }
@@ -39,7 +41,7 @@ class QueryRenderDeleteBuilder(
         val ast = QueryWhereAst();
         QueryWhereBuilder(
             ast
-        ).apply(blockGroup);
+        ).scopedApply(blockGroup);
         this.ast.where = ast;
         return this;
     }

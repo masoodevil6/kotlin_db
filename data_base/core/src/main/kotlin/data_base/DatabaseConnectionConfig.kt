@@ -13,9 +13,14 @@ data class DatabaseConnectionConfig(
         "DatabaseConnectionConfig(dbDomain=$dbDomain, dbPort=$dbPort, dbName=$dbName, " +
             "dbUserName=$dbUserName, dbPassword=<redacted>)"
 
-    fun getDbUrl(): String = buildString {
-        append(dbDomain)
-        if (dbPort != null) append(":").append(dbPort)
-        append("/").append(dbName)
+    fun getDbUrl(): String {
+        if (dbDomain.startsWith("jdbc:sqlite:", ignoreCase = true)) {
+            return dbDomain + dbName
+        }
+        return buildString {
+            append(dbDomain)
+            if (dbPort != null) append(":").append(dbPort)
+            append("/").append(dbName)
+        }
     }
 }

@@ -22,6 +22,7 @@ dependencies {
 
     testImplementation(kotlin("test"))
     testImplementation(project(":data_base:operation:session:builder"))
+    testImplementation("org.xerial:sqlite-jdbc:3.41.2.2")
 }
 
 tasks.test {

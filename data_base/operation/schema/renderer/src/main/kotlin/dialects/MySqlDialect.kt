@@ -60,6 +60,9 @@ open class MySqlDialect(
             val nativeSupported = when (dialectProduct) {
                 DatabaseProduct.MYSQL -> version >= MYSQL.V8_0
                 DatabaseProduct.MARIA_DB -> version >= MARIA_DB.V10_5_3
+                DatabaseProduct.SQLITE -> throw UnsupportedOperationException(
+                    "SQLite is not supported by MySqlDialect",
+                )
             }
             return if (nativeSupported) RenameColumnSqlStrategy.NATIVE_RENAME
             else RenameColumnSqlStrategy.CHANGE_COLUMN

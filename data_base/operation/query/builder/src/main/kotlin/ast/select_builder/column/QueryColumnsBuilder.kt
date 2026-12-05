@@ -1,5 +1,7 @@
 package gog.my_project.data_base_query.builder.ast.select_builder.column
 
+import gog.my_project.data_base_query.builder.ast.scopedApply
+
 import gog.my_project.data_base_query.api.interfaces.api.select_api.column.IQueryColumnsApi
 import gog.my_project.data_base_query.api.interfaces.api.select_api.column_base.IQueryColumnsBaseApi
 import gog.my_project.data_base_query.api.interfaces.api.select_api.column_method.concat.IQueryColumnMethodConcatApi
@@ -61,7 +63,7 @@ class QueryColumnsBuilder internal constructor(
         val columnMethodCountAst = QueryColumnMethodCountAst();
         QueryColumnMethodCountBuilder(
             columnMethodCountAst,
-        ).apply(blockMethodCount)
+        ).scopedApply(blockMethodCount)
         this.ast.ColumnMethodCount =columnMethodCountAst
         return this
     }
@@ -71,7 +73,7 @@ class QueryColumnsBuilder internal constructor(
         val columnMethodConcatAst = QueryColumnMethodConcatAst();
         QueryColumnMethodConcatBuilder(
             columnMethodConcatAst,
-        ).apply(blockMethodConcat)
+        ).scopedApply(blockMethodConcat)
         this.ast.ColumnMethodConcat =columnMethodConcatAst
         return this
     }
@@ -81,7 +83,7 @@ class QueryColumnsBuilder internal constructor(
         val columnMethodMinAst = QueryColumnMethodMinAst();
         QueryColumnMethodMinBuilder(
             columnMethodMinAst,
-        ).apply(blockMethodMin)
+        ).scopedApply(blockMethodMin)
         this.ast.ColumnMethodMin =columnMethodMinAst
         return this
     }
@@ -91,7 +93,7 @@ class QueryColumnsBuilder internal constructor(
         val columnMethodMaxAst = QueryColumnMethodMaxAst();
         QueryColumnMethodMaxBuilder(
             columnMethodMaxAst,
-        ).apply(blockMethodMax)
+        ).scopedApply(blockMethodMax)
         this.ast.ColumnMethodMax =columnMethodMaxAst
         return this
     }
@@ -99,7 +101,7 @@ class QueryColumnsBuilder internal constructor(
     override fun methodSum(blockMethodSum: IQueryColumnMethodSumApi.() -> Unit): IQueryColumnsApi {
         this.ast.metadata.ColumnMethod = SqlMethodColumn.Sum.value
         val columnMethodSumAst = QueryColumnMethodSumAst()
-        QueryColumnMethodSumBuilder(columnMethodSumAst).apply(blockMethodSum)
+        QueryColumnMethodSumBuilder(columnMethodSumAst).scopedApply(blockMethodSum)
         this.ast.ColumnMethodSum = columnMethodSumAst
         return this
     }
@@ -107,7 +109,7 @@ class QueryColumnsBuilder internal constructor(
     override fun methodAvg(blockMethodAvg: IQueryColumnMethodAvgApi.() -> Unit): IQueryColumnsApi {
         this.ast.metadata.ColumnMethod = SqlMethodColumn.Avg.value
         val columnMethodAvgAst = QueryColumnMethodAvgAst()
-        QueryColumnMethodAvgBuilder(columnMethodAvgAst).apply(blockMethodAvg)
+        QueryColumnMethodAvgBuilder(columnMethodAvgAst).scopedApply(blockMethodAvg)
         this.ast.ColumnMethodAvg = columnMethodAvgAst
         return this
     }
@@ -136,7 +138,7 @@ class QueryColumnsBuilder internal constructor(
             baseAst,
             modelAliasContext,
             querySourceContext,
-        ).apply(blockColumn)
+        ).scopedApply(blockColumn)
         this.ast.Column = baseAst
         this.ast.metadata.PropertyReference = null
         this.ast.metadata.logicalOutputName = null

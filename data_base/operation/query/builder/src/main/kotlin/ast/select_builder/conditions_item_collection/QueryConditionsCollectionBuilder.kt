@@ -1,5 +1,7 @@
 package gog.my_project.data_base_query.builder.ast.select_builder.conditions_item_collection
 
+import gog.my_project.data_base_query.builder.ast.scopedApply
+
 import gog.my_project.data_base_query.api.interfaces.api.select_api.conditions_item_collection.IQueryConditionsCollectionApi
 import gog.my_project.data_base_query.api.interfaces.api.parameter.IQueryParameterApi
 import gog.my_project.data_base_query.ast.interfaces.select_interface.condition_item_collection.IQueryConditionsCollectionAst
@@ -29,7 +31,7 @@ class QueryConditionsCollectionBuilder(
     ): IQueryConditionsCollectionApi {
         val parameterAst = QueryParameterAst<Any?>()
         val parameterBuilder = QueryParameterBuilder(parameterAst, parameterBindingScope::nextParameterName)
-        parameterBuilder.apply(blockParameter)
+        parameterBuilder.scopedApply(blockParameter)
         parameterBuilder.validate()
         val canonicalParameter = parameterBindingScope.canonical(parameterAst)
         // ---------------------------------------------------------------------

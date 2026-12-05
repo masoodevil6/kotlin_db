@@ -1,5 +1,7 @@
 package gog.my_project.data_base_query.builder.ast.select_builder.column_over
 
+import gog.my_project.data_base_query.builder.ast.scopedApply
+
 import gog.my_project.data_base_query.api.interfaces.api.select_api.column_over.IQueryColumnOverApi
 import gog.my_project.data_base_query.api.interfaces.api.select_api.option_order.IQueryOptionOrderApi
 import gog.my_project.data_base_query.api.interfaces.api.select_api.option_partition.IQueryOptionPartitionApi
@@ -15,14 +17,14 @@ class QueryColumnOverBuilder(
 
     override fun partition(blockPartition: IQueryOptionPartitionApi.() -> Unit): IQueryColumnOverApi {
         val partitionAst = QueryOptionPartitionAst()
-        QueryOptionPartitionBuilder(partitionAst).apply(blockPartition)
+        QueryOptionPartitionBuilder(partitionAst).scopedApply(blockPartition)
         ast.partitionBy = partitionAst
         return this
     }
 
     override fun order(blockOrder: IQueryOptionOrderApi.() -> Unit): IQueryColumnOverApi {
         val orderAst = QueryOptionOrderAst()
-        QueryOptionOrderBuilder(orderAst).apply(blockOrder)
+        QueryOptionOrderBuilder(orderAst).scopedApply(blockOrder)
         ast.orderBy = orderAst
         return this
     }

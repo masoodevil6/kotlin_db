@@ -79,6 +79,14 @@ internal class CteSourceContext {
         namedSourceError = message
     }
 
+    fun markNamedSourceUnresolved(sourceName: String) {
+        clearNamedBinding()
+        require(relation == null) { "Only one Cte source is supported in this version" }
+        namedSourceBinding = true
+        namedSourceError =
+            "Cannot resolve typed outputs for named CTE source '$sourceName': configure one Cte relation with withs before selecting typed outputs"
+    }
+
     private fun registerSource(
         relation: Cte,
         alias: String,

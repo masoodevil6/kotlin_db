@@ -503,6 +503,15 @@ class OperationExecutionScope private constructor(
             )
         }
 
+        val sessionDialect = databasePlatformConfig.dialect
+        if (!isOperationSessionDialectSupported(sessionDialect)) {
+            return failed(
+                UnsupportedOperationException(
+                    "Operation locks are not supported for dialect ${sessionDialect.name}",
+                ),
+            )
+        }
+
         val identity = databaseIdentity ?: return failed(
             IllegalStateException("A canonical DatabaseIdentity is required to run an Operation lock"),
         )
@@ -514,15 +523,6 @@ class OperationExecutionScope private constructor(
             throw error
         } catch (failure: Throwable) {
             return failed(failure)
-        }
-
-        val sessionDialect = databasePlatformConfig.dialect
-        if (!isOperationSessionDialectSupported(sessionDialect)) {
-            return failed(
-                UnsupportedOperationException(
-                    "Operation locks are not supported for dialect ${sessionDialect.name}",
-                ),
-            )
         }
 
         val alreadyRunning = synchronized(this) {

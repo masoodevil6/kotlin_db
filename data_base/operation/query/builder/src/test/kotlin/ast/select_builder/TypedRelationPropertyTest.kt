@@ -127,6 +127,62 @@ class TypedRelationPropertyTest {
     }
 
     @Test
+    fun `typed output selected before named CTE binding fails with a source-specific message`() {
+        val relation = relationWithTypedAgeOutput()
+        val query = QueryRenderSelectBuilder().from { cte(relation.name) }
+
+        val failure = assertFailsWith<IllegalArgumentException> {
+            query.select {
+                addColumn {
+                    column {
+                        tableSelector(relation.name)
+                        columnSelector(UserStatsDeclaration::age)
+                    }
+                }
+            }
+        }
+
+        assertEquals(
+            "Cannot resolve typed outputs for named CTE source '${relation.name}': configure one Cte relation with withs before selecting typed outputs",
+            failure.message,
+        )
+    }
+
+    @Test
+    fun `typed named CTE output resolves after FROM and WITH are both configured in either order`() {
+        val relation = relationWithTypedAgeOutput()
+        val fromFirst = QueryRenderSelectBuilder()
+            .from { cte(relation.name) }
+            .withs { addWith { with(relation) } }
+            .select {
+                addColumn {
+                    column {
+                        tableSelector(relation.name)
+                        columnSelector(UserStatsDeclaration::age)
+                    }
+                }
+            }
+        val withsFirst = QueryRenderSelectBuilder()
+            .withs { addWith { with(relation) } }
+            .from { cte(relation.name) }
+            .select {
+                addColumn {
+                    column {
+                        tableSelector(relation.name)
+                        columnSelector(UserStatsDeclaration::age)
+                    }
+                }
+            }
+
+        assertEquals("age", fromFirst.ast.select!!.columns.single().Column!!.metadata.columnNameFromAst)
+        assertEquals("age", withsFirst.ast.select!!.columns.single().Column!!.metadata.columnNameFromAst)
+        assertEquals(
+            fromFirst.ast.select!!.columns.single().Column!!.metadata.resolveTableAlias(),
+            withsFirst.ast.select!!.columns.single().Column!!.metadata.resolveTableAlias(),
+        )
+    }
+
+    @Test
     fun `typed relation source preserves explicit occurrence alias`() {
         val query = QueryRenderSelectBuilder()
             .from { cte(relationWithTypedAgeOutput()).alias("buyer") }

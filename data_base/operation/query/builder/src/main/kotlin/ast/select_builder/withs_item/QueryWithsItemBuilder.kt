@@ -1,5 +1,7 @@
 package gog.my_project.data_base_query.builder.ast.select_builder.withs_item
 
+import gog.my_project.data_base_query.builder.ast.scopedApply
+
 import gog.my_project.data_base_query.api.interfaces.api.select_api.query_render_select.IQueryRenderSelectApi
 import gog.my_project.data_base_query.api.interfaces.api.select_api.withs_item.IQueryWithsItemApi
 import gog.my_project.data_base_query.api.interfaces.cte.ICte
@@ -88,7 +90,7 @@ class QueryWithsItemBuilder(
         QueryRenderSelectBuilder(
             ast,
             parameterBindingScope,
-        ).apply(blockWith);
+        ).scopedApply(blockWith);
         this.ast.withBody = ast;
 
         return this;

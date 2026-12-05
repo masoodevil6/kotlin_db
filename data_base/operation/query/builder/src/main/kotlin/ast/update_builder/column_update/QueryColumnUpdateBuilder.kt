@@ -1,5 +1,7 @@
 package gog.my_project.data_base_query.builder.ast.update_builder.column_update
 
+import gog.my_project.data_base_query.builder.ast.scopedApply
+
 import gog.my_project.data_base.core.managers.models.IModelBase
 import gog.my_project.data_base_query.api.interfaces.api.update_api.column_update.IQueryColumnUpdateApi
 import gog.my_project.data_base_query.api.interfaces.api.parameter.IQueryParameterApi
@@ -59,7 +61,7 @@ class QueryColumnUpdateBuilder(
 
         val parameterAst = QueryParameterAst<Any?>()
         val parameterBuilder = QueryParameterBuilder(parameterAst) { ast.metadata.columnTag!! }
-        parameterBuilder.apply(blockParameter)
+        parameterBuilder.scopedApply(blockParameter)
         parameterBuilder.validate()
         ast.parameterAst = parameterAst
         return this

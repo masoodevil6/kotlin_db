@@ -1,5 +1,7 @@
 package gog.my_project.data_base_query.builder.ast.select_builder.conditions_group
 
+import gog.my_project.data_base_query.builder.ast.scopedApply
+
 import gog.my_project.data_base_query.api.interfaces.api.select_api.conditions_group.IQueryConditionsGroupsApi
 import gog.my_project.data_base_query.api.interfaces.api.select_api.conditions_item.IQueryConditionsApi
 import gog.my_project.data_base_query.api.tools.enums.SqlLogical
@@ -76,7 +78,7 @@ class QueryConditionsGroupsBuilder(
             parameterBindingScope,
             modelAliasContext,
             querySourceContext,
-        ).apply(blockGroup)
+        ).scopedApply(blockGroup)
         this.ast.conditions.add(ast);
         return this;
     }
@@ -91,7 +93,7 @@ class QueryConditionsGroupsBuilder(
             parameterBindingScope,
             modelAliasContext,
             querySourceContext,
-        ).apply(blockCondition)
+        ).scopedApply(blockCondition)
         this.ast.conditions.add(ast);
         return this;
     }

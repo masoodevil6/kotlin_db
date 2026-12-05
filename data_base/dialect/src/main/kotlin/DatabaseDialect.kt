@@ -4,4 +4,5 @@ package gog.my_project.data_base.dialect
 enum class DatabaseDialect {
     MYSQL,
     MARIA_DB,
+    SQLITE,
 }

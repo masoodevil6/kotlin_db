@@ -1,5 +1,7 @@
 package gog.my_project.data_base_query.builder.ast.select_builder.column_method.concat
 
+import gog.my_project.data_base_query.builder.ast.scopedApply
+
 import gog.my_project.data_base_query.api.interfaces.api.select_api.column_base.IQueryColumnsBaseApi
 import gog.my_project.data_base_query.api.interfaces.api.select_api.column_method.concat.IQueryColumnMethodConcatApi
 import gog.my_project.data_base_query.api.interfaces.api.select_api.column_over.IQueryColumnOverApi
@@ -21,7 +23,7 @@ class QueryColumnMethodConcatBuilder(
         val columnAst = QueryColumnsBaseAst();
         QueryColumnsBaseBuilder(
             columnAst
-        ).apply(blockColumn);
+        ).scopedApply(blockColumn);
         this.ast.parts.add(
             IQueryColumnMethodConcatAstPart.Column(columnAst)
         )
@@ -39,7 +41,7 @@ class QueryColumnMethodConcatBuilder(
 
     override fun over(blockOver: IQueryColumnOverApi.() -> Unit): IQueryColumnMethodConcatApi {
         val columnOverAst = QueryColumnOverAst()
-        QueryColumnOverBuilder(columnOverAst).apply(blockOver)
+        QueryColumnOverBuilder(columnOverAst).scopedApply(blockOver)
         ast.Over = columnOverAst
         return this
     }

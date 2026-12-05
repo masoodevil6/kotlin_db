@@ -1,5 +1,7 @@
 package gog.my_project.data_base_query.builder.ast.select_builder.column_method.min
 
+import gog.my_project.data_base_query.builder.ast.scopedApply
+
 import gog.my_project.data_base_query.api.interfaces.api.select_api.column_base.IQueryColumnsBaseApi
 import gog.my_project.data_base_query.api.interfaces.api.select_api.column_method.min.IQueryColumnMethodMinApi
 import gog.my_project.data_base_query.api.interfaces.api.select_api.column_over.IQueryColumnOverApi
@@ -18,14 +20,14 @@ class QueryColumnMethodMinBuilder(
         val columnAst = QueryColumnsBaseAst();
         QueryColumnsBaseBuilder(
             columnAst
-        ).apply(blockColumn);
+        ).scopedApply(blockColumn);
         this.ast.Column =  columnAst;
         return this;
     }
 
     override fun over(blockOver: IQueryColumnOverApi.() -> Unit): IQueryColumnMethodMinApi {
         val columnOverAst = QueryColumnOverAst()
-        QueryColumnOverBuilder(columnOverAst).apply(blockOver)
+        QueryColumnOverBuilder(columnOverAst).scopedApply(blockOver)
         ast.Over = columnOverAst
         return this
     }

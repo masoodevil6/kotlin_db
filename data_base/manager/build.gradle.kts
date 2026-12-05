@@ -22,6 +22,7 @@ dependencies {
     testImplementation(kotlin("test"))
     testImplementation(project(":data_base:migration:api"))
     testImplementation(project(":data_base:operation:query:builder"))
+    testImplementation("org.xerial:sqlite-jdbc:3.41.2.2")
 }
 
 tasks.test {

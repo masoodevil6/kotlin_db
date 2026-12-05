@@ -9,6 +9,7 @@
 - [مسیرهای رایج](#common-workflows)
 - [نکته‌های مهم استفاده](#usage-notes)
 - [راهنماها](#guides)
+- [نسخه های کتاب خانه](changelog.md)
 - [MCP](#mcp)
 
 <a id="capabilities"></a>

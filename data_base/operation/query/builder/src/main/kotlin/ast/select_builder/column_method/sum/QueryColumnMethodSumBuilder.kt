@@ -1,5 +1,7 @@
 package gog.my_project.data_base_query.builder.ast.select_builder.column_method.sum
 
+import gog.my_project.data_base_query.builder.ast.scopedApply
+
 import gog.my_project.data_base_query.api.interfaces.api.select_api.column_base.IQueryColumnsBaseApi
 import gog.my_project.data_base_query.api.interfaces.api.select_api.column_method.sum.IQueryColumnMethodSumApi
 import gog.my_project.data_base_query.api.interfaces.api.select_api.column_over.IQueryColumnOverApi
@@ -15,14 +17,14 @@ class QueryColumnMethodSumBuilder(
 
     override fun column(blockColumn: IQueryColumnsBaseApi.() -> Unit): IQueryColumnMethodSumApi {
         val columnAst = QueryColumnsBaseAst()
-        QueryColumnsBaseBuilder(columnAst).apply(blockColumn)
+        QueryColumnsBaseBuilder(columnAst).scopedApply(blockColumn)
         ast.Column = columnAst
         return this
     }
 
     override fun over(blockOver: IQueryColumnOverApi.() -> Unit): IQueryColumnMethodSumApi {
         val columnOverAst = QueryColumnOverAst()
-        QueryColumnOverBuilder(columnOverAst).apply(blockOver)
+        QueryColumnOverBuilder(columnOverAst).scopedApply(blockOver)
         ast.Over = columnOverAst
         return this
     }

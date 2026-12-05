@@ -276,7 +276,7 @@ class QueryRelationContractTest {
         cte.definition.ast = replacement.definition.ast
 
         assertSame(composedBody, consumer.ast.withs!!.withs.single().withBody)
-        assertSame(originalSelect, composedBody.select)
+        assertNotSame(originalSelect, composedBody.select)
         assertNotSame(replacement.definition.ast, composedBody)
         val sql = MySqlDialect().render(consumer.ast)!!
         assertTrue(sql.contains("old_source"), sql)
@@ -285,7 +285,7 @@ class QueryRelationContractTest {
     }
 
     @Test
-    fun `in-place mutation of a shared SELECT child is visible after composition`() {
+    fun `in-place mutation of CTE definition after composition does not change composed body`() {
         val cte = cte("shared_select_child") {
             from { table("users").alias("u") }
             select {
@@ -306,12 +306,61 @@ class QueryRelationContractTest {
             }
         val composedBody = consumer.ast.withs!!.withs.single().withBody!!
         val definitionSelect = cte.definition.ast.select!!
+        val composedSelect = composedBody.select!!
+        assertNotSame(definitionSelect, composedSelect)
 
         cte.definition.ast.select!!.columns.single().metadata.ColumnAlias = "updated_id"
 
-        assertSame(definitionSelect, composedBody.select)
-        assertEquals("updated_id", composedBody.select!!.columns.single().metadata.ColumnAlias)
-        assertTrue(MySqlDialect().render(consumer.ast)!!.contains("As updated_id"))
+        assertEquals("original_id", composedBody.select!!.columns.single().metadata.ColumnAlias)
+        assertEquals("updated_id", definitionSelect.columns.single().metadata.ColumnAlias)
+        assertTrue(MySqlDialect().render(consumer.ast)!!.contains("As original_id"))
+    }
+
+    @Test
+    fun `queries composed from the same CTE own independent mutable bodies`() {
+        val cte = cte("independent_compositions") {
+            from { table("users").alias("u") }
+            select {
+                addColumn {
+                    column { tableColumn("u", "id") }
+                    alias("original_id")
+                }
+            }
+        }
+        val first = QueryRenderSelectBuilder()
+            .withs { addWith { with(cte) } }
+            .from { cte(cte.name) }
+        val second = QueryRenderSelectBuilder()
+            .withs { addWith { with(cte) } }
+            .from { cte(cte.name) }
+
+        val firstBody = first.ast.withs!!.withs.single().withBody!!
+        val secondBody = second.ast.withs!!.withs.single().withBody!!
+        assertNotSame(firstBody, secondBody)
+        assertNotSame(firstBody.select, secondBody.select)
+        assertNotSame(firstBody.table, secondBody.table)
+
+        firstBody.select!!.columns.single().metadata.ColumnAlias = "first_only"
+
+        assertEquals("first_only", firstBody.select!!.columns.single().metadata.ColumnAlias)
+        assertEquals("original_id", secondBody.select!!.columns.single().metadata.ColumnAlias)
+        assertEquals("original_id", cte.definition.ast.select!!.columns.single().metadata.ColumnAlias)
+
+        val firstAgain = QueryRenderSelectBuilder()
+            .withs { addWith { with(cte) } }
+            .from { cte(cte.name) }
+        val firstAgainBody = firstAgain.ast.withs!!.withs.single().withBody!!
+        assertNotSame(firstBody, firstAgainBody)
+        assertEquals("original_id", firstAgainBody.select!!.columns.single().metadata.ColumnAlias)
+
+        val inlineFirst = QueryRenderSelectBuilder().from { cte(cte) }
+        val inlineSecond = QueryRenderSelectBuilder().from { cte(cte) }
+        val inlineFirstBody = inlineFirst.ast.table!!.derivedQuery!!
+        val inlineSecondBody = inlineSecond.ast.table!!.derivedQuery!!
+        assertNotSame(inlineFirstBody, inlineSecondBody)
+        inlineFirstBody.select!!.columns.single().metadata.ColumnAlias = "inline_only"
+        assertEquals("original_id", inlineSecondBody.select!!.columns.single().metadata.ColumnAlias)
+        assertEquals("original_id", cte.definition.ast.select!!.columns.single().metadata.ColumnAlias)
     }
 
     @Test

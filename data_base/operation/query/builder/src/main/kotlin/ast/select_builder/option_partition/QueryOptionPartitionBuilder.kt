@@ -1,5 +1,7 @@
 package gog.my_project.data_base_query.builder.ast.select_builder.option_partition
 
+import gog.my_project.data_base_query.builder.ast.scopedApply
+
 import gog.my_project.data_base_query.api.interfaces.api.select_api.column_base.IQueryColumnsBaseApi
 import gog.my_project.data_base_query.api.interfaces.api.select_api.option_partition.IQueryOptionPartitionApi
 import gog.my_project.data_base_query.ast.interfaces.select_interface.option_partition.IQueryOptionPartitionAst
@@ -16,7 +18,7 @@ class QueryOptionPartitionBuilder(
         val columnAst = QueryColumnsBaseAst();
         QueryColumnsBaseBuilder(
             columnAst
-        ).apply(blockColumn);
+        ).scopedApply(blockColumn);
         this.ast.parts.add(
             IQueryOptionPartitionAstPart.Column(columnAst)
         )

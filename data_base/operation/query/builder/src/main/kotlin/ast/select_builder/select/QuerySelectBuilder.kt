@@ -1,5 +1,7 @@
 package gog.my_project.data_base_query.builder.ast.select_builder.select
 
+import gog.my_project.data_base_query.builder.ast.scopedApply
+
 import gog.my_project.data_base_query.api.interfaces.api.select_api.column.IQueryColumnsApi
 import gog.my_project.data_base_query.api.interfaces.api.select_api.select.IQuerySelectApi
 import gog.my_project.data_base_query.ast.interfaces.select_interface.select.IQuerySelectAst
@@ -38,7 +40,7 @@ class QuerySelectBuilder internal constructor(
             querySourceContext,
             queryDefinitionName,
             queryDeclarationOwner,
-        ).apply(blockColumn)
+        ).scopedApply(blockColumn)
         require(queryDefinitionName == null || builder.hasExplicitAlias) {
             "Every Cte SELECT item must name its SQL output with alias(...)"
         }

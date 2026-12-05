@@ -1,5 +1,7 @@
 package gog.my_project.data_base_query.builder.ast.select_builder.conditions_item
 
+import gog.my_project.data_base_query.builder.ast.scopedApply
+
 import gog.my_project.data_base_query.api.interfaces.api.select_api.column_base.IQueryColumnsBaseApi
 import gog.my_project.data_base_query.api.interfaces.api.select_api.conditions_item.IQueryConditionsApi
 import gog.my_project.data_base_query.api.interfaces.api.parameter.IQueryParameterApi
@@ -84,7 +86,7 @@ class QueryConditionsBuilder(
             ast,
             modelAliasContext,
             querySourceContext,
-        ).apply(blockColumn)
+        ).scopedApply(blockColumn)
         this.ast.conditionSideLeft = ast;
         return this;
     }
@@ -178,7 +180,7 @@ class QueryConditionsBuilder(
             columnAst,
             modelAliasContext,
             querySourceContext,
-        ).apply(blockColumn)
+        ).scopedApply(blockColumn)
         ast.conditionSideRight = columnAst
         return this
     }
@@ -192,7 +194,7 @@ class QueryConditionsBuilder(
     ): IQueryConditionsApi {
         val parameterAst = QueryParameterAst<Any?>()
         val parameterBuilder = QueryParameterBuilder(parameterAst, parameterBindingScope::nextParameterName)
-        parameterBuilder.apply(blockParameter)
+        parameterBuilder.scopedApply(blockParameter)
         parameterBuilder.validate()
         val canonicalParameter = parameterBindingScope.canonical(parameterAst)
         // ---------------------------------------------------------------------
@@ -216,7 +218,7 @@ class QueryConditionsBuilder(
             collectionAst,
             null,
             parameterBindingScope,
-        ).apply(blockParamsCollection)
+        ).scopedApply(blockParamsCollection)
         ast.conditionSideRight = collectionAst
         return this
     }

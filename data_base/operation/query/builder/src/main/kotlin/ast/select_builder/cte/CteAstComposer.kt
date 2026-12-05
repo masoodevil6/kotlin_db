@@ -125,7 +125,7 @@ internal class CteAstComposer(
             alias,
         )
         ast.table = QueryTableAst().apply {
-            derivedQuery = cte.definition.ast
+            derivedQuery = CteAstSnapshot.copy(cte.definition.ast)
             metadata.aliasFromAst = effectiveAlias
             metadata.cteRuntimeName = cte.name
             metadata.logicalQueryName = (cte as? BuiltCteComposition)?.logicalQueryName
@@ -240,6 +240,7 @@ internal class CteAstComposer(
 
         val relation = relationMatches.singleOrNull()
         if (relation == null) {
+            querySourceContext.markNamedSourceUnresolved(source.sqlName)
             modelAliasContext.registerNamedSource(
                 table,
                 source.sqlName,
@@ -314,15 +315,15 @@ internal class CteAstComposer(
         val dependencyRuntimeNames = dependencyRelations.map { it.name }.toSet()
         val dependencyEffectiveNames = dependencyRelations.map(::effectiveCteName).toSet()
         withBody = QueryRenderSelectAst().apply {
-            val source = relation.definition.ast
+            val source = CteAstSnapshot.copy(relation.definition.ast)
+            metadata = source.metadata
             withs = source.withs?.let { sourceWiths ->
-                QueryWithsAst().apply {
-                    this.withs.addAll(sourceWiths.withs.filterNot {
-                        it.metadata.cteRuntimeName in dependencyRuntimeNames ||
-                            it.metadata.withName in dependencyRuntimeNames ||
-                            it.metadata.withName in dependencyEffectiveNames
-                    })
-                }
+                sourceWiths.withs = sourceWiths.withs.filterNot {
+                    it.metadata.cteRuntimeName in dependencyRuntimeNames ||
+                        it.metadata.withName in dependencyRuntimeNames ||
+                        it.metadata.withName in dependencyEffectiveNames
+                }.toMutableList()
+                sourceWiths
             }
             select = source.select
             table = source.table?.let { sourceTable ->

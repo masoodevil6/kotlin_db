@@ -1,5 +1,7 @@
 package gog.my_project.data_base_query.builder.ast.select_builder.table
 
+import gog.my_project.data_base_query.builder.ast.scopedApply
+
 import gog.my_project.data_base.core.managers.models.IModelBase
 import gog.my_project.data_base_query.api.interfaces.api.select_api.table.IQueryTableApi
 import gog.my_project.data_base_query.api.interfaces.api.select_api.query_render_select.IQueryRenderSelectApi
@@ -124,7 +126,7 @@ class QueryTableBuilder internal constructor(
         val nestedBuilder = parameterBindingScope?.let {
             QueryRenderSelectBuilder( nestedAst, it)
         } ?: QueryRenderSelectBuilder( nestedAst)
-        nestedBuilder.apply(blockQuery)
+        nestedBuilder.scopedApply(blockQuery)
         modelAliasContext.unregisterNamedSource(ast)
         ast.derivedQuery = nestedAst
         ast.metadata.nameFromModel = null

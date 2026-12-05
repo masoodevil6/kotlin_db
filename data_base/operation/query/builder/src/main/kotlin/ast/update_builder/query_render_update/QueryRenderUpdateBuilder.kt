@@ -1,5 +1,7 @@
 package gog.my_project.data_base_query.builder.ast.update_builder.query_render_update
 
+import gog.my_project.data_base_query.builder.ast.scopedApply
+
 import gog.my_project.data_base_query.api.interfaces.api.select_api.table.IQueryTableApi
 import gog.my_project.data_base_query.api.interfaces.api.select_api.where.IQueryWhereApi
 import gog.my_project.data_base_query.api.interfaces.api.update_api.column_update.IQueryColumnUpdateApi
@@ -22,7 +24,7 @@ class QueryRenderUpdateBuilder(
         val ast = QueryColumnUpdateAst();
         QueryColumnUpdateBuilder(
             ast
-        ).apply(blockColumn);
+        ).scopedApply(blockColumn);
         this.ast.columns.add(ast);
         return this;
     }
@@ -32,7 +34,7 @@ class QueryRenderUpdateBuilder(
         val ast = QueryTableAst();
         QueryTableBuilder(
             ast
-        ).apply(blockTable);
+        ).scopedApply(blockTable);
         this.ast.table = ast;
         return this;
     }
@@ -42,7 +44,7 @@ class QueryRenderUpdateBuilder(
         val ast = QueryWhereAst();
         QueryWhereBuilder(
             ast
-        ).apply(blockGroup);
+        ).scopedApply(blockGroup);
         this.ast.where = ast;
         return this;
     }

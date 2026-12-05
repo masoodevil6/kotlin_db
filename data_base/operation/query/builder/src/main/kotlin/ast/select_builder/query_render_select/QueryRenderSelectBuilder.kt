@@ -1,5 +1,7 @@
 package gog.my_project.data_base_query.builder.ast.select_builder.query_render_select
 
+import gog.my_project.data_base_query.builder.ast.scopedApply
+
 import gog.my_project.data_base_query.api.interfaces.api.select_api.joins.IQueryJoinsApi
 import gog.my_project.data_base_query.api.interfaces.api.select_api.option_group.IQueryOptionGroupApi
 import gog.my_project.data_base_query.api.interfaces.api.select_api.option_limit.IQueryOptionLimitApi
@@ -80,7 +82,7 @@ class QueryRenderSelectBuilder(
         val withsBuilder = QueryWithsBuilder(
             ast,
             parameterBindingScope,
-        ).apply(blockWiths);
+        ).scopedApply(blockWiths);
         this.ast.withs = ast;
         cteAstComposer.setExplicitWiths(ast, withsBuilder)
         return this;
@@ -102,7 +104,7 @@ class QueryRenderSelectBuilder(
             querySourceContext,
             queryDefinitionName,
             queryDeclarationOwner,
-        ).apply(blockSelect);
+        ).scopedApply(blockSelect);
         this.ast.select = ast;
         return this;
     }
@@ -123,7 +125,7 @@ class QueryRenderSelectBuilder(
             modelAliasContext,
             allowSelectQuerySources = true,
             parameterBindingScope = parameterBindingScope,
-        ).apply(blockTable);
+        ).scopedApply(blockTable);
         val selectedNamedCte = tableBuilder.selectedCteSource
         if (selectedNamedCte != null) {
             cteAstComposer.addInlineCteSource(selectedNamedCte, tableBuilder.selectedOccurrenceAlias)
@@ -151,7 +153,7 @@ class QueryRenderSelectBuilder(
             parameterBindingScope,
             modelAliasContext,
             querySourceContext,
-        ).apply(blockJoins);
+        ).scopedApply(blockJoins);
         this.ast.joins = ast;
         return this;
     }
@@ -172,7 +174,7 @@ class QueryRenderSelectBuilder(
             parameterBindingScope,
             modelAliasContext,
             querySourceContext,
-        ).apply(blockGroup);
+        ).scopedApply(blockGroup);
         this.ast.where = ast;
         return this;
     }
@@ -190,7 +192,7 @@ class QueryRenderSelectBuilder(
         QueryOptionLimitBuilder(
 
             ast
-        ).apply(blockLimit)
+        ).scopedApply(blockLimit)
         this.ast.optionLimit = ast;
         return this;
     }
@@ -203,7 +205,7 @@ class QueryRenderSelectBuilder(
         val ast = QueryOptionOffsetAst();
         QueryOptionOffsetBuilder(
             ast
-        ).apply(blockOffset);
+        ).scopedApply(blockOffset);
         this.ast.optionOffset = ast;
         return this;
     }
@@ -216,7 +218,7 @@ class QueryRenderSelectBuilder(
         var ast = QueryOptionGroupAst();
         QueryOptionGroupBuilder(
             ast
-        ).apply(blockGroup);
+        ).scopedApply(blockGroup);
         this.ast.optionGroup = ast;
         return this;
     }
@@ -229,7 +231,7 @@ class QueryRenderSelectBuilder(
         val ast = QueryOptionOrderAst();
         QueryOptionOrderBuilder(
             ast
-        ).apply(blockOrder);
+        ).scopedApply(blockOrder);
         this.ast.optionOrder = ast;
         return this;
     }
@@ -243,7 +245,7 @@ class QueryRenderSelectBuilder(
         val ast = QuerySelectLockRowAst();
         QuerySelectLockRowBuilder(
             ast
-        ).apply(blockLock);
+        ).scopedApply(blockLock);
         this.ast.lockForUpdate = ast;
         return this;
     }

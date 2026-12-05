@@ -1,5 +1,7 @@
 package gog.my_project.data_base_query.builder.ast.select_builder.where
 
+import gog.my_project.data_base_query.builder.ast.scopedApply
+
 import gog.my_project.data_base_query.api.interfaces.api.select_api.conditions_group.IQueryConditionsGroupsApi
 import gog.my_project.data_base_query.api.interfaces.api.select_api.where.IQueryWhereApi
 import gog.my_project.data_base_query.ast.interfaces.select_interface.where.IQueryWhereAst
@@ -46,7 +48,7 @@ class QueryWhereBuilder(
             parameterBindingScope,
             modelAliasContext,
             querySourceContext,
-        ).apply(blockCondition);
+        ).scopedApply(blockCondition);
         this.ast.condition = ast;
         return this;
     }

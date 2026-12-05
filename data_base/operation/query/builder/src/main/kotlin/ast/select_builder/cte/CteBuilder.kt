@@ -8,6 +8,7 @@ import gog.my_project.data_base_query.ast.interfaces.select_interface.query_rend
 import gog.my_project.data_base_query.ast.schema.select_schema.query_render_select.QueryRenderSelectAst
 import gog.my_project.data_base_query.builder.ast.select_builder.query_render_select.QueryRenderSelectBuilder
 import gog.my_project.data_base_query.builder.ast.select_builder.selectAliases
+import gog.my_project.data_base_query.builder.ast.scopedApply
 import gog.my_project.data_base_query.builder.metadata.queries.QueryMetadataResolver
 import kotlin.reflect.KClass
 import kotlin.reflect.KParameter
@@ -43,12 +44,9 @@ private fun buildCteDefinition(
     require(name.isNotBlank()) { "Cte name must not be blank" }
     val logicalQueryName = declarationOwner?.let { QueryMetadataResolver.queryName(it) }
 
-    val builder = QueryRenderSelectBuilder(
-        ast = QueryRenderSelectAst(),
-    ).apply {
-        requireCteOutputAliases(name, declarationOwner)
-        block()
-    }
+    val builder = QueryRenderSelectBuilder(ast = QueryRenderSelectAst())
+    builder.requireCteOutputAliases(name, declarationOwner)
+    builder.scopedApply(block)
 
     require(builder.ast.select != null) { "Cte $name must define a SELECT clause" }
     val aliases = builder.ast.selectAliases()

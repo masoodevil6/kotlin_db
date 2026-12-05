@@ -1,5 +1,7 @@
 package gog.my_project.data_base_query.builder.ast.select_builder.column_method.count
 
+import gog.my_project.data_base_query.builder.ast.scopedApply
+
 import gog.my_project.data_base_query.api.interfaces.api.select_api.column_base.IQueryColumnsBaseApi
 import gog.my_project.data_base_query.api.interfaces.api.select_api.column_method.count.IQueryColumnMethodCountApi
 import gog.my_project.data_base_query.api.interfaces.api.select_api.column_over.IQueryColumnOverApi
@@ -23,14 +25,14 @@ class QueryColumnMethodCountBuilder(
         val columnAst = QueryColumnsBaseAst();
         QueryColumnsBaseBuilder(
             columnAst
-        ).apply(blockColumn);
+        ).scopedApply(blockColumn);
         this.ast.columns.add(columnAst)
         return this;
     }
 
     override fun over(blockOver: IQueryColumnOverApi.() -> Unit): IQueryColumnMethodCountApi {
         val columnOverAst = QueryColumnOverAst()
-        QueryColumnOverBuilder(columnOverAst).apply(blockOver)
+        QueryColumnOverBuilder(columnOverAst).scopedApply(blockOver)
         ast.Over = columnOverAst
         return this
     }

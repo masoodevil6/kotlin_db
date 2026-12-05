@@ -1,5 +1,7 @@
 package gog.my_project.data_base_query.builder.ast.select_builder.joins_item
 
+import gog.my_project.data_base_query.builder.ast.scopedApply
+
 import gog.my_project.data_base_query.api.interfaces.api.select_api.conditions_group.IQueryConditionsGroupsApi
 import gog.my_project.data_base_query.api.interfaces.api.select_api.joins_item.IQueryJoinsItemApi
 import gog.my_project.data_base_query.api.interfaces.api.select_api.table.IQueryTableApi
@@ -84,7 +86,7 @@ class QueryJoinsItemBuilder(
             ast,
             modelAliasContext,
             parameterBindingScope = parameterBindingScope,
-        ).apply(blockTable)
+        ).scopedApply(blockTable)
         this.ast.joinTable = ast;
         return this;
     }
@@ -105,7 +107,7 @@ class QueryJoinsItemBuilder(
             parameterBindingScope,
             modelAliasContext,
             querySourceContext,
-        ).apply(blockCondition)
+        ).scopedApply(blockCondition)
         this.ast.joinConditions = ast;
         return this;
     }

@@ -1,5 +1,7 @@
 package gog.my_project.data_base_query.builder.ast.select_builder.option_group
 
+import gog.my_project.data_base_query.builder.ast.scopedApply
+
 import gog.my_project.data_base_query.api.interfaces.api.select_api.column_base.IQueryColumnsBaseApi
 import gog.my_project.data_base_query.api.interfaces.api.select_api.option_group.IQueryOptionGroupApi
 import gog.my_project.data_base_query.ast.interfaces.select_interface.option_group.IQueryOptionGroupAst
@@ -19,7 +21,7 @@ class QueryOptionGroupBuilder(
         val ast = QueryColumnsBaseAst();
         QueryColumnsBaseBuilder(
             ast
-        ).apply(blockColumn);
+        ).scopedApply(blockColumn);
         this.ast.groupByList.add(ast);
         return this;
     }

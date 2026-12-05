@@ -473,6 +473,7 @@ class SessionOperationMySqlIntegrationTest {
             get() = when (info.product) {
                 DatabaseProduct.MYSQL -> DatabaseDialect.MYSQL
                 DatabaseProduct.MARIA_DB -> DatabaseDialect.MARIA_DB
+                DatabaseProduct.SQLITE -> error("SQLite is not a MySQL integration target")
             }
     }
 
